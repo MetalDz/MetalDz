@@ -1,9 +1,13 @@
-name: Deploy Portfolio to GitHub Pages
+name: Deploy Vite Portfolio to GitHub Pages
 
 on:
   push:
-    branches: [main, master]
+    branches: [master]
   workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 permissions:
   contents: read
