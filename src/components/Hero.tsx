@@ -45,7 +45,7 @@ export function Hero() {
         <p className="mt-5">
           <span className="font-semibold text-charcoal dark:text-white">Focus</span>
           <br />
-          AI engineering & product delivery
+          AI Full-Stack Engineer & product delivery
         </p>
         <p className="mt-5">
           <span className="font-semibold text-charcoal dark:text-white">Languages</span>
