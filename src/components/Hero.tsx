@@ -52,6 +52,11 @@ export function Hero() {
           <br />
           {languages.map((language) => language.name).join(' · ')}
         </p>
+        <p className="mt-5">
+          <span className="font-semibold text-charcoal dark:text-white">Availability</span>
+          <br />
+          {personalInfo.availability}
+        </p>
       </aside>
     </section>
   )

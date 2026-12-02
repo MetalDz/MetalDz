@@ -12,6 +12,7 @@ export interface PersonalInfo {
   github: string
   npm: string
   documentation: string
+  availability: string
 }
 
 export interface ProjectLink {
@@ -68,7 +69,7 @@ export interface ContactLink {
 export const personalInfo: PersonalInfo = {
   name: 'Fares Mekherbeche',
   title: 'AI Full-Stack Engineer',
-  birthday: '30/08/1991',
+  birthday: 'August 1991',
   birthplace: 'Batna, Algeria',
   nationality: 'Algerian',
   status: 'Single',
@@ -79,6 +80,8 @@ export const personalInfo: PersonalInfo = {
   github: 'https://github.com/MetalDz',
   npm: 'https://www.npmjs.com/package/@alpha.consultings/eloquent-orm.js',
   documentation: 'https://alphaconsultings.mintlify.app/',
+  availability: "Remote-Ready from Day 1 · Open to Full-Time, Contract, or Freelance Opportunities",
+
 }
 
 export const summary =
