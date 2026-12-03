@@ -1,12 +1,30 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { projects } from '../data/portfolioData'
 import { usePackageStats } from '../hooks/usePackageStats'
 import { SectionHeading } from './SectionHeading'
 
 function TypingCode({ code }: { code: string }) {
   const [visibleCode, setVisibleCode] = useState('')
+  const [isEditing, setIsEditing] = useState(false)
+  const codeElementRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
+    if (isEditing) {
+      const codeElement = codeElementRef.current
+      codeElement?.focus()
+
+      if (codeElement) {
+        const range = document.createRange()
+        range.selectNodeContents(codeElement)
+        range.collapse(false)
+        const selection = window.getSelection()
+        selection?.removeAllRanges()
+        selection?.addRange(range)
+      }
+
+      return
+    }
+
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setVisibleCode(code)
       return
@@ -39,15 +57,48 @@ function TypingCode({ code }: { code: string }) {
         window.clearTimeout(pauseTimeout)
       }
     }
-  }, [code])
+  }, [code, isEditing])
 
   return (
-    <pre className="overflow-x-auto font-mono text-xs leading-6 text-gray-100 sm:text-sm">
-      <code aria-label={code}>
-        {visibleCode}
-        <span aria-hidden="true" className="ml-px inline-block h-[1em] w-[2px] translate-y-[2px] animate-pulse bg-accent motion-reduce:hidden" />
-      </code>
-    </pre>
+    <div>
+      {isEditing && (
+        <div className="mb-2 flex justify-end">
+          <span className="border border-accent/40 px-2 py-1 font-poppins text-[9px] font-medium uppercase tracking-[0.12em] text-accent">
+            Editing - resets on blur
+          </span>
+        </div>
+      )}
+      <pre className="overflow-x-auto rounded-sm font-mono text-xs leading-6 text-gray-100 sm:text-sm">
+        <code
+          ref={codeElementRef}
+          aria-label="Code example. Click or press Enter to edit; changes reset when you leave."
+          aria-readonly={!isEditing}
+          contentEditable={isEditing}
+          suppressContentEditableWarning
+          tabIndex={0}
+          className={`block min-h-[8rem] cursor-text rounded-sm px-3 py-2 caret-accent focus:outline-none ${isEditing
+            ? 'bg-white/5 ring-1 ring-accent/60 selection:bg-transparent selection:text-gray-100'
+            : 'focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent'}`}
+          onClick={() => setIsEditing(true)}
+          onKeyDown={(event) => {
+            if (!isEditing && (event.key === 'Enter' || event.key === ' ')) {
+              event.preventDefault()
+              setIsEditing(true)
+            }
+          }}
+          onBlur={() => {
+            setIsEditing(false)
+            setVisibleCode('')
+          }}
+        >
+          {visibleCode}
+          <span
+            aria-hidden="true"
+            className={`ml-px inline-block h-[1em] w-[2px] translate-y-[2px] animate-pulse bg-accent motion-reduce:hidden ${isEditing ? 'hidden' : ''}`}
+          />
+        </code>
+      </pre>
+    </div>
   )
 }
 
