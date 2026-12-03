@@ -2,7 +2,7 @@ export interface PersonalInfo {
   name: string
   title: string
   birthday: string
-  birthplace: string
+  based_in: string
   nationality: string
   status: string
   location: string
@@ -70,10 +70,10 @@ export const personalInfo: PersonalInfo = {
   name: 'Fares Mekherbeche',
   title: 'AI Full-Stack Engineer',
   birthday: 'August 1991',
-  birthplace: 'Batna, Algeria',
+  based_in: 'Batna, Algeria, Available for Immediate Relocation & Visa Sponsorship ',
   nationality: 'Algerian',
   status: 'Single',
-  location: 'TAZOULT ST, BATNA 05000, ALGERIA',
+  location: 'ALGERIA',
   whatsapp: '+213 663 98 08 96',
   email: 'fares-mekherbeche@hotmail.com',
   linkedin: 'https://linkedin.com/in/fares-mekherbeche',

@@ -35,7 +35,7 @@ export function Hero() {
         <p>
           <span className="font-semibold text-charcoal dark:text-white">Based in</span>
           <br />
-          {personalInfo.birthplace}
+          {personalInfo.based_in}
         </p>
         <p className="mt-5">
           <span className="font-semibold text-charcoal dark:text-white">Birthdate</span>
@@ -50,7 +50,7 @@ export function Hero() {
         <p className="mt-5">
           <span className="font-semibold text-charcoal dark:text-white">Languages</span>
           <br />
-          {languages.map((language) => language.name).join(' · ')}
+          {languages.map((language) => language.name ).join(' . ')}
         </p>
         <p className="mt-5">
           <span className="font-semibold text-charcoal dark:text-white">Availability</span>
