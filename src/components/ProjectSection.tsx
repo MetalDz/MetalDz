@@ -1,7 +1,55 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { projects } from '../data/portfolioData'
 import { usePackageStats } from '../hooks/usePackageStats'
 import { SectionHeading } from './SectionHeading'
+
+function TypingCode({ code }: { code: string }) {
+  const [visibleCode, setVisibleCode] = useState('')
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setVisibleCode(code)
+      return
+    }
+
+    let characterIndex = 0
+    let typingTimeout: number
+    let pauseTimeout: number | undefined
+
+    function typeNextCharacter() {
+      if (characterIndex >= code.length) {
+        pauseTimeout = window.setTimeout(() => {
+          setVisibleCode('')
+          characterIndex = 0
+          typingTimeout = window.setTimeout(typeNextCharacter, 450)
+        }, 1600)
+        return
+      }
+
+      characterIndex += 1
+      setVisibleCode(code.slice(0, characterIndex))
+      typingTimeout = window.setTimeout(typeNextCharacter, 35)
+    }
+
+    typingTimeout = window.setTimeout(typeNextCharacter, 35)
+
+    return () => {
+      window.clearTimeout(typingTimeout)
+      if (pauseTimeout !== undefined) {
+        window.clearTimeout(pauseTimeout)
+      }
+    }
+  }, [code])
+
+  return (
+    <pre className="overflow-x-auto font-mono text-xs leading-6 text-gray-100 sm:text-sm">
+      <code aria-label={code}>
+        {visibleCode}
+        <span aria-hidden="true" className="ml-px inline-block h-[1em] w-[2px] translate-y-[2px] animate-pulse bg-accent motion-reduce:hidden" />
+      </code>
+    </pre>
+  )
+}
 
 export function ProjectSection() {
   const project = projects[0]
@@ -108,9 +156,7 @@ export function ProjectSection() {
             </span>
             <span className="font-mono text-xs text-gray-300">RoleAssignment.ts</span>
           </div>
-          <pre className="overflow-x-auto font-mono text-xs leading-6 text-gray-100 sm:text-sm">
-            <code>{project.codePreview}</code>
-          </pre>
+          <TypingCode code={project.codePreview} />
         </div>
       </article>
     </section>
