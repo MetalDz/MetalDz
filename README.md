@@ -19,7 +19,7 @@ A Laravel-style TypeScript ORM & Artisan CLI for Node.js, built to solve the lac
 - **Links:** [Official Documentation (Mintlify)](https://mintlify.app) · [NPM Package](https://npmjs.com) · [Source Repository](https://github.com)
 
 > ⭐ **Enjoying `@alpha.consultings/eloquent-orm.js` or finding it useful?**
-> Please consider giving the repository a **[Star on GitHub](https://github.com)**! It helps more developers discover the project and supports ongoing open-source development.
+> Please consider giving the repository a **[Star on GitHub](https://github.com/MetalDz/Eloquent-ORM.js)**! It helps more developers discover the project and supports ongoing open-source development.
 
 ---
 
