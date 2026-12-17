@@ -10,7 +10,7 @@
 
 ### 🚀 Featured Open Source
 
-#### [`@alpha.consultings/eloquent-orm.js`](https://npmjs.com)
+#### [`@alpha.consultings/eloquent-orm.js`](https://www.npmjs.com/package/@alpha.consultings/eloquent-orm.js)
 A Laravel-style TypeScript ORM & Artisan CLI for Node.js, built to solve the lack of clean, native polymorphic (`morphTo` / `morphMany`) relationships in traditional Node.js ORMs across both SQL and NoSQL databases.
 
 - **First-Class Polymorphism:** Expressive `morphTo` and relational modeling without heavy boilerplate.
