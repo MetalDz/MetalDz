@@ -15,7 +15,7 @@ A Laravel-style TypeScript ORM & Artisan CLI for Node.js, built to solve the lac
 
 - **First-Class Polymorphism:** Expressive `morphTo` and relational modeling without heavy boilerplate.
 - **Multi-Driver Persistence:** Unified Active Record API for **PostgreSQL**, **MySQL**, **SQLite**, and **MongoDB**, plus built-in query caching.
-- **Artisan-Style CLI:** Automated scaffolding for runtime MVC, migrations, seeds, factories, and rollback recovery—plus a built-in **NVD CVE Security Scanner** (`eloquent cve:check`).
+- **Artisan-Style CLI:** Automated scaffolding for runtime MVC, migrations, seeds, factories, and rollback recovery  (`npx eloquent make:model User --with-migration --pg`).
 - **Links:** [Official Documentation (Mintlify)](https://mintlify.app) · [NPM Package](https://npmjs.com) · [Source Repository](https://github.com)
 
 > ⭐ **Enjoying `@alpha.consultings/eloquent-orm.js` or finding it useful?**
