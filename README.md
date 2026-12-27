@@ -25,6 +25,6 @@ A Laravel-style TypeScript ORM & Artisan CLI for Node.js, built to solve the lac
 
 - 🤖 **AI & Agentic Workflows:** Building custom **MCP Servers**, **AI Agents**, and AI-integrated applications using **Claude Code** and **OpenAI Codex**.
 - 🛠️ **Core Stack:** `TypeScript` · `Node.js` · `React.js` · `React Native` · `PostgreSQL` · `MySQL` · `SQLite` · `MongoDB` · `Docker` · `CI/CD`
-- 📫 **Connect:** [LinkedIn](https://linkedin.com)
+- 📫 **Connect:** [LinkedIn]([https://linkedin.com](https://www.linkedin.com/in/fares-mekherbeche/))
 - 📫 **Documentation & Blog:** [alphaconsultings.mintlify.app](https://mintlify.app)
 - 📫 **Email:** [fares-mekherbeche@hotmail.com](mailto:fares-mekherbeche@hotmail.com)
