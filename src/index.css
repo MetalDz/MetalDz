@@ -1193,37 +1193,102 @@
     }
   }
 
-  /* experience */
-  .timeline {
+  /* experience — snake roadmap: six real stops along a winding road
+     that fills with gold as the visitor scrolls through the section */
+  .snake-wrap {
     position: relative;
-    margin-inline-start: 44px;
   }
-  .timeline::before {
-    content: '';
+  .snake-svg {
     position: absolute;
-    inset-inline-start: -44px;
-    top: 7px;
-    bottom: 7px;
-    width: 1px;
-    background: linear-gradient(var(--gold), var(--line) 70%);
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
   }
-  .job {
+  .snake-svg path {
+    fill: none;
+    stroke-linecap: round;
+  }
+  .snake-under {
+    stroke: rgba(201, 164, 76, 0.13);
+    stroke-width: 44;
+  }
+  .snake-track {
+    stroke: #1c1d22;
+    stroke-width: 34;
+  }
+  .snake-fill {
+    stroke: url(#snakeGold);
+    stroke-width: 34;
+  }
+  .snake-center {
+    stroke: rgba(242, 239, 231, 0.38);
+    stroke-width: 2.5;
+    stroke-dasharray: 0.1 13;
+  }
+  .snake-road {
     position: relative;
-    padding-bottom: 46px;
+    z-index: 1;
+    list-style: none;
   }
-  .job:last-child {
-    padding-bottom: 0;
+  .snake-stop {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 190px minmax(0, 1fr);
+    align-items: center;
+    min-height: 348px;
+    padding: 22px 0;
   }
-  .job::before {
-    content: '';
-    position: absolute;
-    inset-inline-start: -44px;
-    top: 7px;
-    width: 13px;
-    height: 13px;
+  .stop-node {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    width: 90px;
+    height: 90px;
     border-radius: 50%;
-    background: var(--bg);
-    border: 2px solid var(--gold);
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at 34% 30%, #23252c, #141519 72%);
+    border: 2px solid var(--gold-dim);
+    box-shadow: 0 0 0 9px var(--bg), 0 14px 30px rgba(0, 0, 0, 0.45);
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 27px;
+    font-weight: 800;
+    color: var(--gold2);
+    transition: background 0.45s, color 0.45s, border-color 0.45s, box-shadow 0.45s;
+  }
+  .snake-stop:nth-child(odd) .stop-node {
+    transform: translateX(52px);
+  }
+  .snake-stop:nth-child(even) .stop-node {
+    transform: translateX(-52px);
+  }
+  .snake-stop.reached .stop-node {
+    background: linear-gradient(145deg, var(--gold2), var(--gold) 60%, #a37f33);
+    border-color: var(--gold2);
+    color: #171410;
+    box-shadow: 0 0 0 9px var(--bg), 0 0 34px rgba(201, 164, 76, 0.38);
+  }
+  .snake-stop:last-child .stop-node {
+    border-width: 3px;
+  }
+  .job-card {
+    grid-row: 1;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 30px 32px;
+    transition: border-color 0.45s, background 0.45s;
+  }
+  .snake-stop:nth-child(odd) .job-card {
+    grid-column: 1;
+  }
+  .snake-stop:nth-child(even) .job-card {
+    grid-column: 3;
+  }
+  .snake-stop.reached .job-card {
+    border-color: var(--line-gold);
+    background: linear-gradient(130deg, rgba(201, 164, 76, 0.07), transparent 55%), var(--panel);
   }
   .job-meta {
     display: flex;
@@ -1242,33 +1307,101 @@
     border-radius: 999px;
     font-size: 11.5px;
   }
-  .job h3 {
-    font-size: clamp(20px, 2.6vw, 26px);
+  .job-card h3 {
+    font-size: clamp(20px, 2.6vw, 25px);
     font-weight: 800;
     margin-top: 10px;
     line-height: 1.3;
   }
-  .job .org {
+  .job-card .org {
     color: var(--muted);
     font-size: 15px;
     margin-top: 3px;
   }
-  .job ul {
+  .job-card ul {
     margin-top: 14px;
     list-style: none;
-    max-width: 760px;
   }
-  .job li {
+  .job-card li {
     color: var(--muted);
     font-size: 15px;
     padding: 5px 0 5px 22px;
     position: relative;
   }
-  .job li::before {
+  .job-card li::before {
     content: '—';
     position: absolute;
     left: 0;
     color: var(--gold);
+  }
+  @media (max-width: 960px) {
+    .snake-stop {
+      grid-template-columns: minmax(0, 1fr) 132px minmax(0, 1fr);
+      min-height: 330px;
+    }
+    .stop-node {
+      width: 76px;
+      height: 76px;
+      font-size: 23px;
+    }
+    .snake-stop:nth-child(odd) .stop-node {
+      transform: translateX(34px);
+    }
+    .snake-stop:nth-child(even) .stop-node {
+      transform: translateX(-34px);
+    }
+    .job-card {
+      padding: 26px 24px;
+    }
+  }
+  @media (max-width: 700px) {
+    .snake-under {
+      stroke-width: 30;
+    }
+    .snake-track,
+    .snake-fill {
+      stroke-width: 22;
+    }
+    .snake-stop {
+      grid-template-columns: 80px minmax(0, 1fr);
+      gap: 12px;
+      min-height: 0;
+      padding: 20px 0 30px;
+      align-items: start;
+    }
+    .stop-node {
+      grid-column: 1;
+      width: 56px;
+      height: 56px;
+      font-size: 18px;
+      box-shadow: 0 0 0 7px var(--bg), 0 10px 22px rgba(0, 0, 0, 0.45);
+      margin-top: 6px;
+    }
+    .snake-stop:nth-child(odd) .stop-node {
+      transform: translateX(10px);
+    }
+    .snake-stop:nth-child(even) .stop-node {
+      transform: translateX(-10px);
+    }
+    .snake-stop.reached .stop-node {
+      box-shadow: 0 0 0 7px var(--bg), 0 0 26px rgba(201, 164, 76, 0.38);
+    }
+    .snake-stop:nth-child(odd) .job-card,
+    .snake-stop:nth-child(even) .job-card {
+      grid-column: 2;
+    }
+    .job-card {
+      padding: 22px 20px;
+    }
+    .job-card li {
+      font-size: 14.5px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stop-node,
+    .job-card {
+      transition: none;
+    }
   }
 
   /* education */
