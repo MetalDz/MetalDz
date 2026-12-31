@@ -1,27 +1,72 @@
+import { useState } from 'react'
 import type { Dispatch, SetStateAction } from 'react'
 
 interface HeaderProps {
-  name: string
   theme: 'light' | 'dark'
   setTheme: Dispatch<SetStateAction<'light' | 'dark'>>
 }
 
-export function Header({ name, theme, setTheme }: HeaderProps) {
+const navLinks = [
+  { href: '#layers', label: 'Layers' },
+  { href: '#project', label: 'Project' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#education', label: 'Education' },
+]
+
+export function Header({ theme, setTheme }: HeaderProps) {
+  const [open, setOpen] = useState(false)
+
+  const toggleMenu = () => setOpen((current) => !current)
+  const closeMenu = () => setOpen(false)
+
   return (
-    <header className="sticky top-0 z-20 border-b border-stroke-light bg-white/95 backdrop-blur dark:border-stroke-accent dark:bg-charcoal/95">
-      <nav className="mx-auto flex max-w-site items-center justify-between px-6 py-4">
-        <h1 className="font-poppins text-sm font-bold uppercase tracking-[0.12em] text-charcoal dark:text-white">
-          <a href="#top">{name}</a>
-        </h1>
+    <nav className="nav">
+      <div className="nav-in">
+        <a className="logo" href="#top" onClick={closeMenu}>
+          <span className="logo-mark">M</span>
+          FARES&nbsp;MEKHERBECHE
+        </a>
+        <div className="nav-links">
+          {navLinks.map((link) => (
+            <a key={link.href} href={link.href}>
+              {link.label}
+            </a>
+          ))}
+        </div>
+        <a className="nav-cta" href="#contact">
+          Contact
+        </a>
         <button
           type="button"
           onClick={() => setTheme((current) => (current === 'light' ? 'dark' : 'light'))}
-          className="grid h-9 w-9 place-items-center border border-stroke-light text-sm text-charcoal transition duration-200 hover:border-accent dark:text-white"
+          className="menu-btn"
+          style={{ marginInlineStart: 8 }}
           aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
         >
-          {theme === 'light' ? '◐' : '☼'}
+          {theme === 'light' ? '☼' : '◐'}
         </button>
-      </nav>
-    </header>
+        <button
+          className="menu-btn"
+          type="button"
+          aria-expanded={open}
+          aria-controls="mobileMenu"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          onClick={toggleMenu}
+        >
+          {open ? '✕' : '☰'}
+        </button>
+      </div>
+      <div className={`mobile-menu${open ? ' open' : ''}`} id="mobileMenu">
+        {navLinks.map((link) => (
+          <a key={link.href} href={link.href} onClick={closeMenu}>
+            {link.label}
+          </a>
+        ))}
+        <a href="#contact" onClick={closeMenu}>
+          Contact
+        </a>
+      </div>
+    </nav>
   )
 }

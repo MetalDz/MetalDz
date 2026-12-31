@@ -1,26 +1,23 @@
-import { education } from '../data/portfolioData'
-import { SectionHeading } from './SectionHeading'
+﻿import { education } from '../data/portfolioData'
 
 export function EducationSection() {
   return (
-    <section>
-      <SectionHeading eyebrow="Academic background">Education & Certifications</SectionHeading>
-      <div className="grid items-stretch gap-4 md:grid-cols-2">
-        {education.map((item) => (
-          <article
-            key={item.degree}
-            className="h-full border border-stroke-light bg-white p-6 transition-colors duration-200 hover:border-accent dark:border-stroke-accent dark:bg-[#414141]"
-          >
-            <p className="mb-3 font-poppins text-xs font-medium uppercase tracking-[0.12em] text-brand dark:text-accent">
-              {item.period}
-            </p>
-            <h3 className="font-poppins text-base font-semibold text-charcoal dark:text-white">
-              {item.degree}
-            </h3>
-            <p className="mt-3 text-sm text-text-weak dark:text-gray-200">{item.school}</p>
-            <p className="mt-1 text-sm text-text-weak dark:text-gray-300">{item.detail}</p>
-          </article>
-        ))}
+    <section id="education" style={{ paddingTop: 20 }}>
+      <div className="wrap">
+        <div className="sec-head">
+          <p className="sec-kicker">Academic Background</p>
+          <h2>Education &amp; Certifications</h2>
+        </div>
+        <div className="edu-grid">
+          {education.map((item) => (
+            <article className="edu" key={item.degree}>
+              <p className="when">{item.period}</p>
+              <h3>{item.degree}</h3>
+              <p>{item.school}</p>
+              <p>{item.detail}</p>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   )

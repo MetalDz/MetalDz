@@ -1,68 +1,68 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { contactLinks, personalInfo } from '../data/portfolioData'
-import { SectionHeading } from './SectionHeading'
 
-export function ContactSection() {
-  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'error'>('idle')
+interface ContactSectionProps {
+  onCopy: (text: string, label: string) => void
+}
 
-  async function copyEmail() {
+export function ContactSection({ onCopy }: ContactSectionProps) {
+  const [copied, setCopied] = useState(false)
+
+  const handleCopy = async () => {
     try {
-      if (!navigator.clipboard) {
-        throw new Error('Clipboard access is unavailable in this browser context.')
-      }
-
       await navigator.clipboard.writeText(personalInfo.email)
-      setCopyState('copied')
-    } catch (error: unknown) {
-      setCopyState('error')
-      if (error instanceof Error) {
-        console.error('Unable to copy the contact email:', error)
-      }
+      setCopied(true)
+      onCopy(personalInfo.email, 'Email copied')
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      onCopy('', 'Could not copy — copy it manually')
     }
   }
 
   return (
-    <section>
-      <SectionHeading eyebrow="Get in touch">Contact</SectionHeading>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {contactLinks.map((contact) => (
-          <a
-            key={contact.label}
-            href={contact.href}
-            target={contact.external ? '_blank' : undefined}
-            rel={contact.external ? 'noreferrer' : undefined}
-            className="group flex min-h-16 items-center justify-between border border-stroke-light bg-white px-5 py-4 text-sm font-medium text-charcoal transition-colors duration-200 hover:border-accent hover:bg-fill dark:border-stroke-accent dark:bg-[#414141] dark:text-white dark:hover:bg-[#373737]"
-          >
-            <span>
-              <span className="block font-poppins text-xs uppercase tracking-[0.1em]">{contact.label}</span>
-              {contact.label === 'WhatsApp' && (
-                <span className="mt-1 block text-xs text-text-weak dark:text-gray-300">{personalInfo.whatsapp}</span>
-              )}
-              {contact.label === 'Email' && (
-                <span className="mt-1 block break-all text-xs text-text-weak dark:text-gray-300">{personalInfo.email}</span>
-              )}
-            </span>
-            <span aria-hidden="true" className="ml-3 text-brand transition-transform duration-200 group-hover:translate-x-1 dark:text-accent">
-              →
-            </span>
-          </a>
-        ))}
-      </div>
-      <div className="mt-4 flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          onClick={copyEmail}
-          className="border border-accent px-4 py-3 font-poppins text-xs font-medium uppercase tracking-[0.12em] text-charcoal transition-colors duration-200 hover:bg-fill dark:text-white dark:hover:bg-[#373737]"
-        >
-          {copyState === 'copied' ? 'Email Copied' : 'Copy Email'}
-        </button>
-        <p className="text-sm text-text-weak dark:text-gray-300" aria-live="polite">
-          {copyState === 'error'
-            ? 'Could not copy email. Check browser clipboard permissions.'
-            : copyState === 'copied'
-              ? 'Email address copied to clipboard.'
-              : ''}
-        </p>
+    <section className="contact-sec" id="contact">
+      <div className="wrap">
+        <div className="sec-head">
+          <p className="sec-kicker">Get in Touch</p>
+          <h2>
+            Let&apos;s build
+            <br />
+            something solid.
+          </h2>
+          <p>
+            Available for immediate relocation with visa sponsorship, or remote from day 1 — full-time, contract, or
+            freelance.
+          </p>
+        </div>
+        <div className="contact-grid">
+          {contactLinks.map((contact) => (
+            <a
+              key={contact.label}
+              href={contact.href}
+              target={contact.external ? '_blank' : undefined}
+              rel={contact.external ? 'noreferrer' : undefined}
+              className="contact-card"
+            >
+              <div>
+                <b>{contact.label}</b>
+                {contact.label === 'WhatsApp' && <span>{personalInfo.whatsapp}</span>}
+                {contact.label === 'Email' && <span>{personalInfo.email}</span>}
+                {contact.label === 'LinkedIn' && <span>fares-mekherbeche</span>}
+                {contact.label === 'GitHub' && <span>MetalDz</span>}
+                {contact.label === 'NPM' && <span>@alpha.consultings/eloquent-orm.js</span>}
+                {contact.label === 'Mintlify Docs' && <span>alphaconsultings.mintlify.app</span>}
+              </div>
+              <span className="arrow" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+          ))}
+        </div>
+        <div style={{ marginTop: 22 }}>
+          <button className="btn btn-ghost" type="button" onClick={handleCopy}>
+            {copied ? '✓ Copied' : 'Copy Email'}
+          </button>
+        </div>
       </div>
     </section>
   )

@@ -1,3 +1,5 @@
+import type { Layer } from '../components/ArchitectureScene'
+
 export interface PersonalInfo {
   name: string
   title: string
@@ -65,6 +67,54 @@ export interface ContactLink {
   href: string
   external: boolean
 }
+
+export const heroLayers: Layer[] = [
+  {
+    tag: 'DB',
+    title: 'Databases',
+    sub: 'PostgreSQL · MySQL · SQLite · MongoDB',
+    role: 'Foundation',
+    desc: 'I design the data foundation first: schemas and database architecture that stay correct as the product grows, across SQL and NoSQL.',
+    tech: ['PostgreSQL', 'MySQL', 'SQLite', 'MongoDB', 'Schema design', 'Database architecture'],
+    output: 'Foundational database architecture for a core product, and database performance overseen in production work.',
+  },
+  {
+    tag: 'ORM',
+    title: 'Eloquent ORM.js',
+    sub: 'morphTo · migrations · Artisan CLI',
+    role: 'Data access',
+    desc: 'My featured open-source project: a Laravel-style TypeScript ORM for Node.js with native morphTo polymorphic relations, migrations, and transactions.',
+    tech: ['TypeScript', 'Node.js', 'morphTo relations', 'Migrations', 'Transactions', 'Artisan-style CLI'],
+    output: 'A published npm package — @alpha.consultings/eloquent-orm.js v1.4.1 — with developer documentation.',
+  },
+  {
+    tag: 'API',
+    title: 'API & Services',
+    sub: 'REST · JWT auth · TypeScript',
+    role: 'Backend',
+    desc: 'Secure backends and services a product can rely on: REST APIs with JWT authentication, structured with MVC and Domain-Driven Design.',
+    tech: ['Node.js', 'TypeScript', 'REST APIs', 'JWT authentication', 'MVC / MVVM', 'Domain-Driven Design'],
+    output: 'Production backend code — including 80% of a core product’s backend codebase at iCAR.',
+  },
+  {
+    tag: 'AI',
+    title: 'AI Agents',
+    sub: 'MCP servers · agentic workflows',
+    role: 'Intelligence',
+    desc: 'AI agents wired into real products and tools — not demos: agentic workflows and MCP servers integrated across the full stack.',
+    tech: ['AI agents', 'MCP servers', 'Agentic workflows', 'Claude Code', 'OpenAI Codex', 'Full-stack AI integration'],
+    output: 'Working agent and MCP integrations inside real products, connected to their data and APIs.',
+  },
+  {
+    tag: 'APP',
+    title: 'Web & Mobile',
+    sub: 'React · React Native · Tailwind',
+    role: 'Product',
+    desc: 'The product people actually touch, on web and phone: interfaces designed in Figma, then built as fast, production-ready MVPs.',
+    tech: ['React.js', 'React Native', 'Tailwind CSS', 'HTML5 / CSS3', 'Figma UI/UX'],
+    output: 'Reliable, production-ready web and mobile products, delivered end to end.',
+  },
+]
 
 export const personalInfo: PersonalInfo = {
   name: 'Fares Mekherbeche',

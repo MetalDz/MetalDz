@@ -8,20 +8,20 @@ export default {
   theme: {
     extend: {
       colors: {
-        brand: '#7C6A3E',
-        charcoal: '#4B4B4B',
-        'text-weak': '#6B6B6B',
-        accent: '#C1B285',
-        'stroke-accent': '#C1B285',
-        'stroke-light': '#E4DFC7',
-        fill: '#F9F9F6',
+        brand: '#c9a44c',
+        charcoal: '#0b0c0e',
+        'text-weak': '#b3b0a6',
+        accent: '#e6c87a',
+        'stroke-accent': '#e6c87a',
+        'stroke-light': 'rgba(242,239,231,0.1)',
+        fill: '#141519',
       },
       fontFamily: {
-        poppins: ['Poppins', 'Montserrat', 'sans-serif'],
-        body: ['Open Sans', 'Lato', 'sans-serif'],
+        poppins: ['system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        body: ['system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
       },
       maxWidth: {
-        site: '1200px',
+        site: '1180px',
       },
       spacing: {
         18: '4.5rem',
